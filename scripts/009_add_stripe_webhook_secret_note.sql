@@ -1,0 +1,28 @@
+-- Nota: Configuración de Stripe Webhook
+-- 
+-- Para que los webhooks de Stripe funcionen correctamente, necesitas:
+-- 
+-- 1. Crear un webhook endpoint en Stripe Dashboard:
+--    https://dashboard.stripe.com/webhooks
+-- 
+-- 2. Configurar la URL del webhook:
+--    https://tu-dominio.com/api/webhooks/stripe
+-- 
+-- 3. Seleccionar los siguientes eventos:
+--    - checkout.session.completed
+--    - customer.subscription.updated
+--    - customer.subscription.deleted
+--    - invoice.payment_failed
+-- 
+-- 4. Copiar el "Signing secret" y agregarlo como variable de entorno:
+--    STRIPE_WEBHOOK_SECRET=whsec_...
+-- 
+-- 5. También necesitas crear Price IDs en Stripe para cada plan:
+--    - Plan Premium: crear un precio recurrente mensual de $199 MXN
+--    - Plan Empresarial: crear un precio recurrente mensual de $499 MXN
+-- 
+-- 6. Agregar los Price IDs como variables de entorno:
+--    STRIPE_PRICE_ID_PREMIUM=price_...
+--    STRIPE_PRICE_ID_EMPRESARIAL=price_...
+-- 
+-- Este script es solo informativo y no ejecuta ninguna acción en la base de datos.
